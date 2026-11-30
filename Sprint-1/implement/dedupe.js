@@ -1,4 +1,5 @@
-function dedupe() {
+function dedupe(numbers) {
 const unique = [...new Set(numbers)];
-console.log(unique);
+return(unique);
 }
+module.exports = dedupe;
