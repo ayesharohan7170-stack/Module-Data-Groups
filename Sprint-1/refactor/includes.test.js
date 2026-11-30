@@ -3,36 +3,22 @@
 const includes = require("./includes.js");
 
 test("returns true when target is in array", () => {
-  const currentOutput = includes(["a", "b", "c", "d"], "c");
-  const targetOutput = true;
-
-  expect(currentOutput).toEqual(targetOutput);
+    expect(includes(["a", "b", "c", "d"], "c")).toEqual(true);
 });
 
-test("returns false when target not in array", () => {
-  const currentOutput = includes([1, 2, 3, 4], "a");
-  const targetOutput = false;
 
-  expect(currentOutput).toEqual(targetOutput);
+test("returns false when target is not in array", () => {
+    expect(includes([1, 2, 3, 4], "a")).toEqual(false);
 });
 
-test("returns true when the target is in array multiple times", () => {
-  const currentOutput = includes([1, 2, 2, 3], 2);
-  const targetOutput = true;
-
-  expect(currentOutput).toEqual(targetOutput);
+test("returns true when target is in array multiple times", () => {
+    expect(includes([1, 2, 2, 3], 2)).toEqual(true);
 });
 
 test("returns false for empty array", () => {
-  const currentOutput = includes([]);
-  const targetOutput = false;
-
-  expect(currentOutput).toEqual(targetOutput);
+    expect(includes([])).toEqual(false);
 });
 
 test("searches for null", () => {
-  const currentOutput = includes(["b", "z", null, "a"], null);
-  const targetOutput = true;
-
-  expect(currentOutput).toEqual(targetOutput);
+    expect(includes(["b", "z", null, "a"], null)).toEqual(true);
 });
