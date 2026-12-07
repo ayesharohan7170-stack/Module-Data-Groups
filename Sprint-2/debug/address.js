@@ -7,6 +7,9 @@
 // but it isn't working...
 // Fix anything that isn't working
 
+// so we are changing the index with 
+//  address[0] → address.houseNumber
+
 const address = {
   houseNumber: 42,
   street: "Imaginary Road",
