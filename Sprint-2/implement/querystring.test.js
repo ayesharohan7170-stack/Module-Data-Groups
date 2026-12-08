@@ -10,3 +10,16 @@ test("parses querystring values containing =", () => {
     "equation": "x=y+1",
   });
 });
+test("handles empty values", () => {
+  expect(parseQueryString("name=&age=25")).toEqual({
+    name: "",
+    age: "25",
+  });
+});
+
+test("handles multiple key-value pairs", () => {
+  expect(parseQueryString("name=John&age=25")).toEqual({
+    name: "John",
+    age: "25",
+  });
+});
