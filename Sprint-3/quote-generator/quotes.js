@@ -491,3 +491,24 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+function showQuote() {
+  const chosen = pickFromArray(quotes);
+    document.querySelector("#quote").innerText = chosen.quote;
+    document.querySelector("#author").innerText = chosen.author;}
+
+showQuote();
+document.querySelector("#new-quote").addEventListener("click", showQuote);
+const checkbox = document.querySelector("#auto-play");
+const statusText = document.querySelector("#status");
+
+function toggleAutoPlay() {
+  if (checkbox.checked) {
+    statusText.innerText = "auto-play:ON";
+    timer = setInterval(showQuote, 5000);
+  } else {
+    statusText.innerText = "auto-play:OFF";
+    clearInterval(timer);
+  }
+}
+
+checkbox.addEventListener("change", toggleAutoPlay);
